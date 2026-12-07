@@ -78,10 +78,27 @@
     #carrinhoLogo {
         width: 30px;
         height: 30px;
-
         display: flex;
         align-items: center;
         justify-content: center;
+        position: relative;
+    }
+
+    #contadorCarrinho {
+        position: absolute;
+        top: -7px;
+        right: -10px;
+        min-width: 17px;
+        height: 17px;
+        padding: 0 4px;
+        border-radius: 50%;
+        background-color: #d67b55;
+        color: white;
+        font-size: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
     }
 
     #carrinhoLogo img {
@@ -344,6 +361,7 @@
 
             <a href="ParaisoDosPets-Carrinho.html" id="carrinhoLogo">
                 <img src="img/carrinho.png">
+                <span id="contadorCarrinho">0</span>
             </a>
 
             <a href="ParaisoDosPets-Perfil.html" id="Perfil">
@@ -514,5 +532,6 @@
         </nav>
 
     </footer>
+    <script src="produtos-carrinho.js" defer></script>
 </body>
 </html>
