@@ -81,10 +81,27 @@
         #carrinhoLogo {
             width: 30px;
             height: 30px;
-
             display: flex;
             align-items: center;
             justify-content: center;
+            position: relative;
+        }
+
+        #contadorCarrinho {
+            position: absolute;
+            top: -7px;
+            right: -10px;
+            min-width: 17px;
+            height: 17px;
+            padding: 0 4px;
+            border-radius: 50%;
+            background-color: #d67b55;
+            color: white;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
         }
 
         #carrinhoLogo img {
@@ -458,6 +475,83 @@
             color: #d8d99f;
         }
 
+        .carrinhoVazio {
+            max-width: 760px;
+            margin: 0 auto 25px;
+            padding: 30px 15px;
+            background-color: rgba(139, 112, 93, 0.15);
+            border: 1px dashed #8b705d;
+            border-radius: 10px;
+            text-align: center;
+            color: #624835;
+            font-size: 14px;
+        }
+
+        .carrinhoProduto button:focus-visible,
+        .botaoCompra:focus-visible,
+        .removerProduto:focus-visible {
+            outline: 2px solid #d67b55;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 760px) {
+            .carrinhoPagina {
+                padding: 25px 15px 40px;
+            }
+
+            .carrinhoTopo {
+                gap: 15px;
+            }
+
+            .carrinhoTitulo {
+                margin-right: 0;
+            }
+
+            .carrinhoCabecalho {
+                display: none;
+            }
+
+            .carrinhoProduto {
+                grid-template-columns: 75px 1fr 85px;
+                gap: 8px;
+            }
+
+            .produtoImagem {
+                width: 70px;
+                height: 70px;
+            }
+
+            .produtoImagem img {
+                width: 65px;
+                height: 65px;
+            }
+
+            .produtoPreco {
+                display: none;
+            }
+
+            .produtoQuantidade {
+                grid-column: 2;
+                justify-content: flex-start;
+            }
+
+            .produtoTotal {
+                grid-column: 3;
+                grid-row: 1 / span 2;
+            }
+
+            .resumoCompra {
+                width: 100%;
+                gap: 10px;
+            }
+
+            footer {
+                gap: 30px;
+                padding: 35px 20px;
+                flex-wrap: wrap;
+            }
+        }
+
     </style>
 </head>
 
@@ -479,6 +573,7 @@
 
             <a href="ParaisoDosPets-Carrinho.html" id="carrinhoLogo">
                 <img src="img/carrinho.png">
+                <span id="contadorCarrinho">0</span>
             </a>
 
             <a href="ParaisoDosPets-Perfil.html" id="Perfil">
@@ -523,66 +618,14 @@
 
         </div>
 
-        <div class="carrinhoProduto">
-
-            <div class="produtoImagem">
-                <img src="img/RaçãoAtaçãoPremium.png">
-            </div>
-
-
-            <div class="produtoInfo">
-
-                <h3>
-                    Ração AtaCão Premium Carne e Arroz
-                </h3>
-
-                <a href="#" class="removerProduto">
-                    Remover item
-                </a>
-
-            </div>
-
-
-            <div class="produtoPreco">
-
-                <span>
-                    R$ 20,00
-                </span>
-
-            </div>
-
-
-            <div class="produtoQuantidade">
-
-                <div class="quantidadeBox">
-
-                    <button>-</button>
-
-                    <span>1</span>
-
-                    <button>+</button>
-
-                </div>
-
-            </div>
-
-
-            <div class="produtoTotal">
-
-                <span>
-                    R$ 20,00
-                </span>
-
-            </div>
-
-        </div>
+        <div id="listaCarrinho"></div>
 
         <div class="resumoCompra">
 
             <div class="resumoValores">
 
-                <p>
-                    Valor total&nbsp;&nbsp;&nbsp;&nbsp; R$20,00
+                <p id="valorTotal">
+                    Valor total&nbsp;&nbsp;&nbsp;&nbsp; R$ 0,00
                 </p>
 
                 <small>
@@ -591,7 +634,7 @@
 
             </div>
 
-            <button class="botaoCompra">
+            <button class="botaoCompra" id="realizarCompra" type="button">
                 Realizar Compra
             </button>
 
@@ -635,5 +678,6 @@
 
     </footer>
 
+    <script src="carrinho.js" defer></script>
 </body>
 </html>
